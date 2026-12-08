@@ -1,0 +1,35 @@
+name: Cloudflare AI Search
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Plan, provision, inspect indexing, or smoke-test search"
+        required: true
+        default: plan
+        type: choice
+        options:
+          - plan
+          - apply
+          - status
+          - search
+permissions:
+  contents: read
+concurrency:
+  group: aawealth-ai-search
+  cancel-in-progress: false
+jobs:
+  ai-search:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run AI Search operation
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_AI_SEARCH_TOKEN: ${{ secrets.CLOUDFLARE_AI_SEARCH_TOKEN }}
+          MODE: ${{ inputs.mode }}
+        run: node scripts/cloudflare-ai-search.mjs "$MODE"
