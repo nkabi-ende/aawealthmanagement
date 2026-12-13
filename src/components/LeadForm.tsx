@@ -59,6 +59,8 @@ export default function LeadForm({
   const reviewStep = questions.length + 2;
   const phase = step === 0 ? 0 : step <= questions.length ? 1 : step === contactStep ? 2 : 3;
   const move = (next: number) => {
+    setSaveError("");
+    setTurnstileToken("");
     setStep(next);
     setReady(false);
     window.setTimeout(() => {
@@ -66,6 +68,13 @@ export default function LeadForm({
       heading.current?.closest(".review-modal-scroll")?.scrollTo({ top: 0 });
     }, 0);
   };
+  useEffect(() => {
+    if (!onlineIntake || ready || saving || step !== reviewStep || turnstileToken) return;
+    const timer = window.setTimeout(() => {
+      setSaveError((old) => old || "Verification is taking longer than expected. Retry or choose another way to send.");
+    }, 15000);
+    return () => window.clearTimeout(timer);
+  }, [ready, saving, step, reviewStep, turnstileToken, verifyVersion]);
   const message = formatIntakeMessage(data);
   const formSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -85,9 +94,9 @@ export default function LeadForm({
     setSaving(true);
     setSaveError("");
     const payload = JSON.stringify(data);
-    if (!submission.current || submission.current.payload !== payload)
-      submission.current = { payload, reference: "AA-" + crypto.randomUUID() };
     try {
+      if (!submission.current || submission.current.payload !== payload)
+        submission.current = { payload, reference: "AA-" + crypto.randomUUID() };
       const response = await fetch(intakeEndpoint!, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -105,7 +114,7 @@ export default function LeadForm({
       setReady(true);
     } catch {
       setSaveError(
-        "We could not confirm online receipt. Please retry, or send your enquiry using WhatsApp below.",
+        "We could not confirm online receipt. Please retry or use email or WhatsApp below.",
       );
     } finally {
       setTurnstileToken("");
@@ -408,15 +417,26 @@ export default function LeadForm({
               onToken={setTurnstileToken}
             />
           )}
-          {saveError && (
+          {saveError && step === reviewStep && !ready && (
             <div role="alert">
-              <p>{saveError}</p>
+              <p>{turnstileToken && !saveError.startsWith("We could") ? "Verification complete. Submit your enquiry below." : saveError}</p>
+              {!turnstileToken && (
+                <button type="button" className="text-link" onClick={() => {
+                  setSaveError("");
+                  setVerifyVersion((v) => v + 1);
+                }}>Retry verification</button>
+              )}
+              {data.consent && <>
+              <a className="text-link" href={"mailto:enquiries@aawealthmanagement.co.za?subject=Personalised%20quote%20enquiry&body=" + encodeURIComponent(message)}>
+                Send using email
+              </a>{" "}
               <a
                 className="text-link"
                 href={"https://wa.me/27765885126?text=" + encodeURIComponent(message)}
               >
                 Send using WhatsApp
               </a>
+              </>}
             </div>
           )}
           {reference && ready && <p role="status">Enquiry reference: {reference}</p>}

@@ -37,6 +37,8 @@ export default function IntakeVerification({
       script.dataset.aaTurnstile = "true";
       document.head.appendChild(script);
     }
+    // Allow a fresh script on retry if the network failed.
+    script.addEventListener("error", () => script?.remove(), { once: true });
     script.addEventListener("load", render);
     render();
     return () => {

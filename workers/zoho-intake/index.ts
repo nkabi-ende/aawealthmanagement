@@ -24,10 +24,16 @@ type Job = {
   receivedAt: string;
   attempts: number;
   state: "queued" | "saved" | "review";
+  mailDue?: number;
+  crmDue?: number;
   mailAttempts?: number;
   mailed?: boolean;
   completedAt?: number;
 };
+// Recover quickly from transient outages, then keep the original five-minute cadence.
+const retryAt = (attempt: number) =>
+  Date.now() + ([10, 30, 60, 120][attempt - 1] ?? 300) * 1000;
+const maxAttempts = 16;
 const origins = ["https://aawealthmanagement.co.za", "https://www.aawealthmanagement.co.za"];
 const json = (data: unknown, status = 200, origin?: string) =>
   new Response(JSON.stringify(data), {
@@ -191,10 +197,14 @@ export class IntakeInbox {
   }
   async alarm(): Promise<void> {
     return this.exclusive(async () => {
-      let pending = false;
+      let nextAlarm = Date.now() + 86400000;
+      const schedule = (time: number) => { nextAlarm = Math.min(nextAlarm, time); };
       for (const [key, job] of await this.ctx.storage.list<Job>({ prefix: "job:" })) {
         // Only new receipts have mailAttempts. Never replay historical enquiries.
-        if (!job.mailed && job.mailAttempts !== undefined && job.mailAttempts < 12) {
+        if (!job.mailed && job.mailAttempts !== undefined && job.mailAttempts < maxAttempts &&
+            job.mailDue && job.mailDue > Date.now()) {
+          schedule(job.mailDue);
+        } else if (!job.mailed && job.mailAttempts !== undefined && job.mailAttempts < maxAttempts) {
           job.mailAttempts++;
           try {
             const result = await this.env.EMAIL.send({
@@ -207,16 +217,21 @@ export class IntakeInbox {
           } catch {
             job.mailed = false;
           }
-          await this.ctx.storage.put(key, job);
           if (!job.mailed) {
-            if (job.mailAttempts < 12) pending = true;
+            console.warn("Enquiry email attempt failed", { reference: job.reference, attempt: job.mailAttempts });
+            if (job.mailAttempts < maxAttempts) schedule(job.mailDue = retryAt(job.mailAttempts));
             else console.error("Enquiry email needs review", { reference: job.reference });
           }
+          await this.ctx.storage.put(key, job);
         }
         if (job.state !== "queued") {
           // Retain synced enquiries for 30 days to recognise retries, then delete the local copy.
           if (job.completedAt && Date.now() - job.completedAt > 30 * 86400000)
             await this.ctx.storage.delete(key);
+          continue;
+        }
+        if (job.crmDue && job.crmDue > Date.now()) {
+          schedule(job.crmDue);
           continue;
         }
         try {
@@ -233,15 +248,14 @@ export class IntakeInbox {
           console.warn("Zoho intake delivery failed", {
             reference: job.reference, attempt: job.attempts, reason,
           });
-          if (error instanceof ReviewRequired || job.attempts >= 12) {
+          if (error instanceof ReviewRequired || job.attempts >= maxAttempts) {
             job.state = "review";
             console.error("Zoho intake needs operator review", { reference: job.reference });
-          } else pending = true;
+          } else schedule(job.crmDue = retryAt(job.attempts));
         }
         await this.ctx.storage.put(key, job);
       }
-      // Daily receipt cleanup, or five-minute delivery retry. Pending review is retained for the operator.
-      await this.ctx.storage.setAlarm(Date.now() + (pending ? 300000 : 86400000));
+      await this.ctx.storage.setAlarm(nextAlarm);
     });
   }
 }

@@ -70,7 +70,12 @@ test("email retries separately from CRM and sends once per distinct receipt", as
   s.values.get("job:AA-one").state = "saved";
   await s.inbox.alarm();
   assert.equal(sent.length, 0);
+  const delay = s.alarm - Date.now();
+  assert.ok(delay > 8000 && delay <= 10000);
   fail = false;
+  await s.inbox.alarm();
+  assert.equal(sent.length, 0);
+  s.values.get("job:AA-one").mailDue = Date.now() - 1;
   await s.inbox.alarm();
   await s.send("AA-one");
   await s.send("AA-two");
@@ -81,4 +86,24 @@ test("email retries separately from CRM and sends once per distinct receipt", as
   assert.equal(sent[0].to, "enquiries@aawealthmanagement.co.za");
   assert.ok(sent[0].text.includes(data.phone));
   assert.match(sent[1].subject, /AA-two/);
+});
+test("CRM failure retries quickly without sending a second email", async (t) => {
+  let sent = 0;
+  const s = setup({ EMAIL: { async send() {
+    sent++;
+    return { messageId: "accepted" };
+  } } });
+  const network = t.mock.method(globalThis, "fetch", async () => new Response("", { status: 503 }));
+  await s.send("AA-transient");
+  await s.inbox.alarm();
+  const job = s.values.get("job:AA-transient");
+  assert.equal(job.state, "queued");
+  assert.equal(job.crmDue, s.alarm);
+  assert.ok(s.alarm - Date.now() <= 10000);
+  await s.inbox.alarm();
+  assert.equal(network.mock.callCount(), 1);
+  job.crmDue = Date.now() - 1;
+  await s.inbox.alarm();
+  assert.equal(network.mock.callCount(), 2);
+  assert.equal(sent, 1);
 });
