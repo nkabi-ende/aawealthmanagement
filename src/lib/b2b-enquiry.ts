@@ -58,7 +58,7 @@ export function whatsappEnquiryUrl(message: string): string {
 
 export function emailEnquiryUrl(subject: string, message: string): string {
   return (
-    "mailto:hello@aawealthmanagement.co.za?subject=" +
+    "mailto:inquiries@aawealthmanagement.co.za?subject=" +
     encodeURIComponent(safeLine(subject, 120)) +
     "&body=" +
     encodeURIComponent(message)

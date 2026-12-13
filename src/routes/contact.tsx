@@ -70,8 +70,8 @@ function Contact() {
               9:00–13:00
               <br />
               <strong style={{ color: "var(--navy)" }}>Email:</strong>{" "}
-              <a href="mailto:hello@aawealthmanagement.co.za" style={{ color: "var(--emerald)" }}>
-                hello@aawealthmanagement.co.za
+              <a href="mailto:inquiries@aawealthmanagement.co.za" style={{ color: "var(--emerald)" }}>
+                inquiries@aawealthmanagement.co.za
               </a>
               <br />
               <strong style={{ color: "var(--navy)" }}>Support:</strong>{" "}
