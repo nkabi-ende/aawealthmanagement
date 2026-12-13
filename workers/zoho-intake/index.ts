@@ -1,5 +1,5 @@
 import { cleanIntake, deliverToZoho, ReviewRequired, type ZohoConfig } from "./zoho.ts";
-import type { IntakeData } from "../../src/lib/intake.ts";
+import { formatIntakeMessage, type IntakeData } from "../../src/lib/intake.ts";
 // Minimal platform contracts keep this separately deployed Worker independent of the website build.
 type Storage = {
   get<T>(key: string): Promise<T | undefined>;
@@ -10,6 +10,7 @@ type Storage = {
 };
 type State = { storage: Storage; waitUntil(p: Promise<unknown>): void };
 type Env = ZohoConfig & {
+  EMAIL: { send(message: { from: string; to: string; subject: string; text: string }): Promise<{ messageId: string }> };
   ENABLED: string;
   TURNSTILE_SECRET: string;
   INTAKE: {
@@ -23,6 +24,8 @@ type Job = {
   receivedAt: string;
   attempts: number;
   state: "queued" | "saved" | "review";
+  mailAttempts?: number;
+  mailed?: boolean;
   completedAt?: number;
 };
 const origins = ["https://aawealthmanagement.co.za", "https://www.aawealthmanagement.co.za"];
@@ -180,6 +183,7 @@ export class IntakeInbox {
         reference,
         receivedAt: new Date().toISOString(),
         attempts: 0,
+        mailAttempts: 0,
         state: "queued",
       } satisfies Job);
       return json({ reference, state: "queued" }, 202);
@@ -189,6 +193,26 @@ export class IntakeInbox {
     return this.exclusive(async () => {
       let pending = false;
       for (const [key, job] of await this.ctx.storage.list<Job>({ prefix: "job:" })) {
+        // Only new receipts have mailAttempts. Never replay historical enquiries.
+        if (!job.mailed && job.mailAttempts !== undefined && job.mailAttempts < 12) {
+          job.mailAttempts++;
+          try {
+            const result = await this.env.EMAIL.send({
+              from: "notifications@aawealthmanagement.co.za",
+              to: "inquiries@aawealthmanagement.co.za",
+              subject: "New website enquiry | " + job.reference,
+              text: [job.reference, job.receivedAt, "", formatIntakeMessage(job.data)].join("\n"),
+            });
+            job.mailed = Boolean(result.messageId);
+          } catch {
+            job.mailed = false;
+          }
+          await this.ctx.storage.put(key, job);
+          if (!job.mailed) {
+            if (job.mailAttempts < 12) pending = true;
+            else console.error("Enquiry email needs review", { reference: job.reference });
+          }
+        }
         if (job.state !== "queued") {
           // Retain synced enquiries for 30 days to recognise retries, then delete the local copy.
           if (job.completedAt && Date.now() - job.completedAt > 30 * 86400000)

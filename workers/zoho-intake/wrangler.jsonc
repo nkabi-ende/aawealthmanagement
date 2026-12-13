@@ -3,6 +3,7 @@
   "name": "aawealth-zoho-intake",
   "main": "index.ts",
   "compatibility_date": "2026-11-05",
+  "send_email": [{ "name": "EMAIL", "allowed_destination_addresses": ["inquiries@aawealthmanagement.co.za"] }],
   "vars": { "ENABLED": "true" },
   "durable_objects": { "bindings": [{ "name": "INTAKE", "class_name": "IntakeInbox" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["IntakeInbox"] }],

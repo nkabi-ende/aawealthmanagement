@@ -13,7 +13,7 @@ const data = {
   contactTime: "Any business-hour time",
   consent: true,
 };
-function setup() {
+function setup(env = {}) {
   const values = new Map<string, any>();
   let alarm = 0;
   const storage = {
@@ -27,7 +27,7 @@ function setup() {
       alarm = n;
     },
   };
-  const inbox = new IntakeInbox({ storage, waitUntil: () => {} }, {} as any);
+  const inbox = new IntakeInbox({ storage, waitUntil: () => {} }, env as any);
   const send = (reference: string, d = data) =>
     inbox.fetch(
       new Request("https://internal/intake", {
@@ -36,7 +36,7 @@ function setup() {
       }),
     );
   return {
-    values,
+    inbox, values,
     send,
     get alarm() {
       return alarm;
@@ -57,4 +57,28 @@ test("per-phone limit caps new jobs while allowing idempotent retries", async ()
   for (let i = 0; i < 5; i++) assert.equal((await s.send("AA-" + i)).status, 202);
   assert.equal((await s.send("AA-6")).status, 429);
   assert.equal((await s.send("AA-0")).status, 202);
+});
+test("email retries separately from CRM and sends once per distinct receipt", async () => {
+  const sent: any[] = [];
+  let fail = true;
+  const s = setup({ EMAIL: { async send(message: any) {
+    if (fail) throw new Error("temporary");
+    sent.push(message);
+    return { messageId: "accepted" };
+  } } });
+  await s.send("AA-one");
+  s.values.get("job:AA-one").state = "saved";
+  await s.inbox.alarm();
+  assert.equal(sent.length, 0);
+  fail = false;
+  await s.inbox.alarm();
+  await s.send("AA-one");
+  await s.send("AA-two");
+  s.values.get("job:AA-two").state = "review";
+  await s.inbox.alarm();
+  await s.inbox.alarm();
+  assert.equal(sent.length, 2);
+  assert.equal(sent[0].to, "inquiries@aawealthmanagement.co.za");
+  assert.ok(sent[0].text.includes(data.phone));
+  assert.match(sent[1].subject, /AA-two/);
 });
