@@ -59,7 +59,7 @@ authorisation on the owner's behalf. Use the **AA Wealth Insights** collection.
 
 ## Email addresses
 
-- \`inquiries@aawealthmanagement.co.za\` — general enquiries and new cover.
+- \`enquiries@aawealthmanagement.co.za\` — general enquiries and new cover.
 - \`support@aawealthmanagement.co.za\` — policy-servicing questions, general complaints
   routing and support.
 - **Mailbox/alias delivery has to be provisioned with the domain's email provider.**

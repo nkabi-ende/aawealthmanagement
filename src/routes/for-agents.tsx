@@ -260,7 +260,7 @@ function ForAgents() {
               <div><span>03</span><strong>Regulatory onboarding</strong><p>Any appointment and regulated sales duties depend on the applicable FAIS and insurer requirements.</p></div>
             </div>
             <p className="agent-enquiry-contact">
-              Prefer to make contact directly? <a href="mailto:inquiries@aawealthmanagement.co.za">inquiries@aawealthmanagement.co.za</a>
+              Prefer to make contact directly? <a href="mailto:enquiries@aawealthmanagement.co.za">enquiries@aawealthmanagement.co.za</a>
             </p>
           </div>
           <AgentInterestForm />

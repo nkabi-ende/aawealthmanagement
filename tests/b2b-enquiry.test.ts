@@ -40,7 +40,7 @@ test("broker input is single-line normalised and optional fields are truthful", 
   assert.match(message, /Biggest challenge: Need better lead routing/);
   assert.ok(!message.includes("Contact: Ada\n"));
   const mail = emailEnquiryUrl("Broker enquiry\nBcc: fake@example.com", message);
-  assert.match(mail, /^mailto:inquiries@aawealthmanagement\.co\.za\?subject=/);
+  assert.match(mail, /^mailto:enquiries@aawealthmanagement\.co\.za\?subject=/);
   assert.ok(!decodeURIComponent(mail.split("&body=")[0]).includes("\n"));
 });
 

@@ -199,7 +199,7 @@ export class IntakeInbox {
           try {
             const result = await this.env.EMAIL.send({
               from: "notifications@aawealthmanagement.co.za",
-              to: "inquiries@aawealthmanagement.co.za",
+              to: "enquiries@aawealthmanagement.co.za",
               subject: "New website enquiry | " + job.reference,
               text: [job.reference, job.receivedAt, "", formatIntakeMessage(job.data)].join("\n"),
             });

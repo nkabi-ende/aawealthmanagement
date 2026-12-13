@@ -78,7 +78,7 @@ test("email retries separately from CRM and sends once per distinct receipt", as
   await s.inbox.alarm();
   await s.inbox.alarm();
   assert.equal(sent.length, 2);
-  assert.equal(sent[0].to, "inquiries@aawealthmanagement.co.za");
+  assert.equal(sent[0].to, "enquiries@aawealthmanagement.co.za");
   assert.ok(sent[0].text.includes(data.phone));
   assert.match(sent[1].subject, /AA-two/);
 });

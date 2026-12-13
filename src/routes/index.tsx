@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
               image: "https://aawealthmanagement.co.za/og-image.png",
               description: "Durban-based insurance brokerage offering funeral, life and income protection reviews and support.",
               telephone: "+27765885126",
-              email: "inquiries@aawealthmanagement.co.za",
+              email: "enquiries@aawealthmanagement.co.za",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Durban",
