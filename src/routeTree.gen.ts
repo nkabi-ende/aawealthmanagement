@@ -19,6 +19,7 @@ import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
 import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
+import { Route as AuthorsBrandonTjNkabindeRouteImport } from './routes/authors/brandon-tj-nkabinde'
 
 const ForBrokersRoute = ForBrokersRouteImport.update({
   id: '/for-brokers',
@@ -70,6 +71,12 @@ const InsightsSlugRoute = InsightsSlugRouteImport.update({
   path: '/insights/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthorsBrandonTjNkabindeRoute =
+  AuthorsBrandonTjNkabindeRouteImport.update({
+    id: '/authors/brandon-tj-nkabinde',
+    path: '/authors/brandon-tj-nkabinde',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/for-agents': typeof ForAgentsRoute
   '/for-brokers': typeof ForBrokersRoute
+  '/authors/brandon-tj-nkabinde': typeof AuthorsBrandonTjNkabindeRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/insights/': typeof InsightsIndexRoute
@@ -90,6 +98,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/for-agents': typeof ForAgentsRoute
   '/for-brokers': typeof ForBrokersRoute
+  '/authors/brandon-tj-nkabinde': typeof AuthorsBrandonTjNkabindeRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/insights': typeof InsightsIndexRoute
@@ -103,6 +112,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/for-agents': typeof ForAgentsRoute
   '/for-brokers': typeof ForBrokersRoute
+  '/authors/brandon-tj-nkabinde': typeof AuthorsBrandonTjNkabindeRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/insights/': typeof InsightsIndexRoute
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/for-agents'
     | '/for-brokers'
+    | '/authors/brandon-tj-nkabinde'
     | '/insights/$slug'
     | '/services/$slug'
     | '/insights/'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/for-agents'
     | '/for-brokers'
+    | '/authors/brandon-tj-nkabinde'
     | '/insights/$slug'
     | '/services/$slug'
     | '/insights'
@@ -141,6 +153,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/for-agents'
     | '/for-brokers'
+    | '/authors/brandon-tj-nkabinde'
     | '/insights/$slug'
     | '/services/$slug'
     | '/insights/'
@@ -154,6 +167,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   ForAgentsRoute: typeof ForAgentsRoute
   ForBrokersRoute: typeof ForBrokersRoute
+  AuthorsBrandonTjNkabindeRoute: typeof AuthorsBrandonTjNkabindeRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
@@ -232,6 +246,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/authors/brandon-tj-nkabinde': {
+      id: '/authors/brandon-tj-nkabinde'
+      path: '/authors/brandon-tj-nkabinde'
+      fullPath: '/authors/brandon-tj-nkabinde'
+      preLoaderRoute: typeof AuthorsBrandonTjNkabindeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -242,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   ForAgentsRoute: ForAgentsRoute,
   ForBrokersRoute: ForBrokersRoute,
+  AuthorsBrandonTjNkabindeRoute: AuthorsBrandonTjNkabindeRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   InsightsIndexRoute: InsightsIndexRoute,

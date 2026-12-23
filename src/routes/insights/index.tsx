@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, BookOpen, ShieldCheck } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import { getInsights, prettyInsightDate } from "@/lib/insights";
+import { AUTHOR_PATH, AUTHOR_NAME, blogSchema, isBrandon, readMinutes } from "@/lib/editorial";
 
 export const Route = createFileRoute("/insights/")({
   head: () => ({
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/insights/")({
       { property: "og:image", content: "https://aawealthmanagement.co.za/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://aawealthmanagement.co.za/insights" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(blogSchema(getInsights())) }],
   }),
   component: InsightsIndex,
 });
@@ -58,13 +60,13 @@ function InsightsIndex() {
             <div className="insights-article-list">
               {articles.map((article, index) => (
                 <article key={article.slug} className={"insights-card" + (index === 0 ? " insights-card--featured" : "")}>
-                  <div className="insights-card-marker"><span>AA</span><BookOpen size={23} aria-hidden="true"/></div>
+                  {article.image !== "/og-image.png" ? <Link to="/insights/$slug" params={{slug: article.slug}} className="insights-card-image"><img src={article.image} alt={article.imageAlt} width={1200} height={630} loading="lazy"/></Link> : <div className="insights-card-marker"><span>AA</span><BookOpen size={23} aria-hidden="true"/></div>}
                   <div className="insights-card-copy">
                     <p className="insights-card-meta">{article.category} <span>·</span> {prettyInsightDate(article.date)}</p>
                     <h3><Link to="/insights/$slug" params={{ slug: article.slug }}>{article.title}</Link></h3>
                     <p>{article.excerpt}</p>
                     <div className="insights-card-bottom">
-                      <span>By {article.author}</span>
+                      <span>By {isBrandon(article.author) ? <Link to={AUTHOR_PATH}>{AUTHOR_NAME}</Link> : article.author} · {readMinutes(article)} min read</span>
                       <Link to="/insights/$slug" params={{ slug: article.slug }}>Read article <ArrowUpRight size={17} aria-hidden="true" /></Link>
                     </div>
                   </div>
