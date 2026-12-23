@@ -10,7 +10,7 @@ function inlineMarkdown(value: string): ReactNode[] {
     if (match.index > cursor) result.push(value.slice(cursor, match.index));
     if (match[2] && match[3]) {
       result.push(
-        <a href={match[3]} target="_blank" rel="noopener noreferrer" key={match.index}>
+        <a href={match[3]} target={match[3].startsWith("https://aawealthmanagement.co.za/") ? undefined : "_blank"} rel={match[3].startsWith("https://aawealthmanagement.co.za/") ? undefined : "noopener noreferrer"} key={match.index}>
           {match[2]}
         </a>,
       );

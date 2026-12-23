@@ -5,6 +5,9 @@ export type Insight = {
   excerpt: string;
   author: string;
   date: string;
+  dateModified: string;
+  image: string;
+  imageAlt: string;
   category: string;
   published: boolean;
   featured: boolean;
@@ -45,12 +48,17 @@ export function parseInsight(slug: string, raw: string): Insight | null {
   }
   if (!fields.title || !fields.excerpt || !fields.date || !fields.author) return null;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date)) return null;
+  const image = /^\/images\/insights\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(fields.image || "") ? fields.image : "/og-image.png";
+  const dateModified = /^\d{4}-\d{2}-\d{2}$/.test(fields.dateModified || "") && fields.dateModified >= fields.date ? fields.dateModified : fields.date;
   return {
     slug,
     title: fields.title,
     excerpt: fields.excerpt,
-    author: fields.author,
+    author: fields.author === "Brandon Nkabinde" ? "Brandon TJ Nkabinde" : fields.author,
     date: fields.date,
+    dateModified,
+    image,
+    imageAlt: fields.imageAlt || "AA Wealth Management — Protect today. Build tomorrow.",
     category: fields.category || "Insights",
     published: fields.published === "true",
     featured: fields.featured === "true",

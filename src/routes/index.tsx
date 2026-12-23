@@ -450,13 +450,12 @@ function Home() {
             <p className="eyebrow">AA Wealth / Insights</p>
             <h2 id="home-insights-title">The right information can be <em>powerful protection.</em></h2>
             <p>
-              Read our latest consumer-protection perspective on disputed funeral-policy
-              deductions, food-voucher promises and why meaningful consent matters.
+              Explore our latest thinking on life insurance, financial wellbeing and responsible distribution.
             </p>
             <Link to="/insights" className="home-insights-link">Explore all insights <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           <article className="home-insights-feature">
-            <div className="home-insights-feature-top"><span>CONSUMER PROTECTION</span><span>AA / EDITORIAL</span></div>
+            <div className="home-insights-feature-top"><span>{featuredInsight.category.toUpperCase()}</span><span>AA / EDITORIAL</span></div>
             <h3>
               <Link
                 to="/insights/$slug"

@@ -1,3 +1,4 @@
+import { getInsight } from "@/lib/insights";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
@@ -176,6 +177,12 @@ function ServicePage() {
           </div>
         </div>
       </section>
+      {["life-cover", "funeral-cover", "income-protection"].includes(service.slug) && getInsight("micro-life-insurance-south-africa") && <section className="sec ivory"><div className="wrap">
+        <p className="eyebrow">From AA Wealth Insights</p>
+        <h2>Beyond the funeral</h2>
+        <p>Explore how micro life insurance and responsible payment innovation could improve financial protection for South African households.</p>
+        <Link to="/insights/$slug" params={{slug: "micro-life-insurance-south-africa"}} className="text-link">Read the article <ArrowRight size={17}/></Link>
+      </div></section>}
     </SiteLayout>
   );
 }
