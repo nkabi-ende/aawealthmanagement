@@ -11,7 +11,9 @@ export const Route = createFileRoute("/contact")({
         content:
           "Get a free 15-minute protection review with a licensed Durban advisor. WhatsApp, call or book online — no obligation.",
       },
+      { property: "og:url", content: "https://aawealthmanagement.co.za/contact" },
     ],
+    links: [{ rel: "canonical", href: "https://aawealthmanagement.co.za/contact" }],
   }),
   component: Contact,
 });

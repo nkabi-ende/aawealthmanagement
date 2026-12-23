@@ -1,4 +1,5 @@
 import { ReviewButton } from "./ReviewDialog";
+import coverServices from "@/lib/cover-services.json";
 import BrandMark from "./BrandMark";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
@@ -13,7 +14,6 @@ const BROKER_WA_URL =
 
 const NAV = [
   { to: "/", label: "Home" },
-  { to: "/services", label: "Cover" },
   { to: "/about", label: "About" },
   { to: "/insights", label: "Insights" },
   { to: "/contact", label: "Contact" },
@@ -65,7 +65,28 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
             </span>
           </Link>
           <nav className="nav-links" aria-label="Primary">
-            {NAV.map((n) => (
+            <Link to="/" className={`link${loc.pathname === "/" ? " active" : ""}`}>
+              Home
+            </Link>
+            <details
+              className={`nav-partners nav-cover${loc.pathname.startsWith("/services") ? " active" : ""}`}
+              key={"cover-" + loc.pathname}
+            >
+              <summary>
+                Cover <span aria-hidden="true">⌄</span>
+              </summary>
+              <div className="nav-partners-menu cover-nav-menu">
+                <Link to="/services">
+                  <strong>All cover &amp; services</strong>
+                </Link>
+                {coverServices.map((service) => (
+                  <Link key={service.slug} to="/services/$slug" params={{ slug: service.slug }}>
+                    {service.title}
+                  </Link>
+                ))}
+              </div>
+            </details>
+            {NAV.filter((n) => n.to !== "/").map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
@@ -74,14 +95,21 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                 {n.label}
               </Link>
             ))}
-            <details className={`nav-partners${isPartnerRoute ? " active" : ""}`} key={loc.pathname}>
-              <summary>Work with us <span aria-hidden="true">⌄</span></summary>
+            <details
+              className={`nav-partners${isPartnerRoute ? " active" : ""}`}
+              key={loc.pathname}
+            >
+              <summary>
+                Work with us <span aria-hidden="true">⌄</span>
+              </summary>
               <div className="nav-partners-menu">
                 <Link to="/for-agents">
-                  <strong>For Agents</strong><small>Field sales opportunities</small>
+                  <strong>For Agents</strong>
+                  <small>Field sales opportunities</small>
                 </Link>
                 <Link to="/for-brokers">
-                  <strong>For Brokers</strong><small>Distribution & partnerships</small>
+                  <strong>For Brokers</strong>
+                  <small>Distribution & partnerships</small>
                 </Link>
               </div>
             </details>
@@ -93,7 +121,11 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
             >
               Free Review
             </ReviewButton>
-            <a href={activeWhatsAppUrl} className="wa-btn" aria-label="Chat with AA Wealth on WhatsApp">
+            <a
+              href={activeWhatsAppUrl}
+              className="wa-btn"
+              aria-label="Chat with AA Wealth on WhatsApp"
+            >
               <WaIcon />
             </a>
             <button
@@ -111,7 +143,15 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         </div>
       </header>
       <div id="mobile-navigation" hidden={!open} className={`mobile-menu${open ? " open" : ""}`}>
-        {NAV.map((n) => (
+        <Link to="/">Home</Link>
+        <p className="mobile-menu-label">Cover &amp; services</p>
+        <Link to="/services">All cover options</Link>
+        {coverServices.map((service) => (
+          <Link key={service.slug} to="/services/$slug" params={{ slug: service.slug }}>
+            {service.title}
+          </Link>
+        ))}
+        {NAV.filter((n) => n.to !== "/").map((n) => (
           <Link key={n.to} to={n.to}>
             {n.label}
           </Link>
@@ -119,9 +159,11 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         <p className="mobile-menu-label">Work with us</p>
         <Link to="/for-agents">For Agents</Link>
         <Link to="/for-brokers">For Brokers</Link>
-        {!isPartnerRoute && <ReviewButton className="btn btn-gold" onClick={() => setOpen(false)}>
-          Get my free review
-        </ReviewButton>}
+        {!isPartnerRoute && (
+          <ReviewButton className="btn btn-gold" onClick={() => setOpen(false)}>
+            Get my free review
+          </ReviewButton>
+        )}
       </div>
 
       <main id="main" tabIndex={-1}>
@@ -137,7 +179,9 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <div className="mbar">
         {isPartnerRoute ? (
           <>
-            <a href="mailto:enquiries@aawealthmanagement.co.za" className="btn btn-gold">Email us</a>
+            <a href="mailto:enquiries@aawealthmanagement.co.za" className="btn btn-gold">
+              Email us
+            </a>
             <a href={activeWhatsAppUrl} className="btn btn-green">
               <WaIcon size={18} /> WhatsApp
             </a>
@@ -197,11 +241,12 @@ function SiteFooter() {
           </div>
           <nav aria-label="Cover links">
             <h4>Cover</h4>
-            <Link to="/services">Funeral</Link>
-            <Link to="/services">Life cover</Link>
-            <Link to="/services">Income protection</Link>
-            <Link to="/services">Critical illness</Link>
-            <Link to="/services">Savings &amp; retirement</Link>
+            <Link to="/services">All cover options</Link>
+            {coverServices.map((service) => (
+              <Link key={service.slug} to="/services/$slug" params={{ slug: service.slug }}>
+                {service.title}
+              </Link>
+            ))}
           </nav>
           <nav aria-label="Work with us">
             <h4>Work with us</h4>
@@ -213,7 +258,9 @@ function SiteFooter() {
             <h4>Contact</h4>
             <a href="tel:+27765885126">076 588 5126</a>
             <a href={WA_URL}>WhatsApp us</a>
-            <a href="mailto:enquiries@aawealthmanagement.co.za">enquiries@aawealthmanagement.co.za</a>
+            <a href="mailto:enquiries@aawealthmanagement.co.za">
+              enquiries@aawealthmanagement.co.za
+            </a>
             <a href="mailto:support@aawealthmanagement.co.za">support@aawealthmanagement.co.za</a>
             <Link to="/faq">Help &amp; FAQs</Link>
             <address style={{ fontStyle: "normal", color: "rgba(255,255,255,.7)", marginTop: 9 }}>

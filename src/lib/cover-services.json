@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "funeral-cover",
+    "title": "Funeral Cover",
+    "interest": "Funeral cover",
+    "description": "Explore family funeral cover in Durban and across South Africa with AA Wealth Management. Understand premiums, waiting periods and claims before applying.",
+    "intro": "Funeral cover can help your family manage funeral expenses when a covered person passes away. We help you understand who is covered, what the policy pays and how to prepare for a claim.",
+    "image": "family",
+    "imageAlt": "Illustrative South African family spending time together",
+    "points": [
+      "Review cover for yourself and eligible family members, including the insured amounts per person.",
+      "Compare premiums, age limits, waiting periods and exclusions before deciding.",
+      "Understand the claims documents, beneficiary arrangements and insurer's payment process."
+    ],
+    "question": "Can I include extended family on a funeral policy?",
+    "answer": "This depends on the insurer, relationships, ages and policy limits. Our advisor can explain which family members may qualify and the cost of adding them.",
+    "related": ["pensioners-funeral-cover", "life-cover", "group-and-stokvel-cover"]
+  },
+  {
+    "slug": "pensioners-funeral-cover",
+    "title": "Pensioners Funeral Cover",
+    "interest": "Pensioners funeral cover",
+    "description": "Discuss AA Wealth's Advanced Pensioners Funeral Plan options for older South Africans. Review eligibility, premiums, waiting periods and existing funeral policies.",
+    "intro": "Our Advanced Pensioners Funeral Plan enquiry helps older clients and their families explore funeral cover that may be suitable for their age, needs and budget. We start by reviewing existing arrangements rather than assuming new cover is needed.",
+    "image": "seniors",
+    "imageAlt": "Illustrative older South African couple together",
+    "points": [
+      "Ask about insurer entry ages, cover amounts and eligibility for parents or grandparents.",
+      "Review how the proposed premium fits into your monthly budget.",
+      "Check existing policies, payment arrangements, waiting periods and documentation before making changes."
+    ],
+    "question": "Can someone receiving a pension or disability grant apply?",
+    "answer": "Eligibility and payment arrangements depend on the insurer and applicable requirements. Receiving a grant does not automatically establish eligibility or authorise a deduction. An advisor can explain the options and obtain your informed consent.",
+    "related": ["funeral-cover", "group-and-stokvel-cover", "life-cover"]
+  },
+  {
+    "slug": "life-cover",
+    "title": "Life Cover",
+    "interest": "Life cover",
+    "description": "Explore life insurance guidance in Durban with AA Wealth Management. Review your family's financial needs, existing cover, premiums and policy conditions.",
+    "intro": "Life cover can help dependants manage longer-term financial needs if an insured person dies. An advisor can help you assess responsibilities such as household expenses, education costs and debts before discussing suitable cover.",
+    "image": "family",
+    "imageAlt": "Illustrative multigenerational South African family",
+    "points": [
+      "Consider dependants, financial commitments and existing life policies.",
+      "Discuss beneficiary nominations, cover amounts and how premiums may change.",
+      "Understand underwriting, exclusions and the conditions under which an insurer pays a benefit."
+    ],
+    "question": "Is life cover the same as funeral cover?",
+    "answer": "Funeral cover is generally intended to help with funeral expenses. Life cover can address wider financial needs over a longer period. Exact benefits and terms depend on the policy.",
+    "related": ["funeral-cover", "income-protection", "disability-cover"]
+  },
+  {
+    "slug": "income-protection",
+    "title": "Income Protection",
+    "interest": "Income protection",
+    "description": "Discuss income protection for workers and business owners in Durban. Understand qualifying illness or injury, benefit periods and policy costs with AA Wealth.",
+    "intro": "Income protection may provide a benefit when a qualifying illness or injury prevents you from working. We help you consider the income your household relies on and the limits of any employer or existing insurance benefits.",
+    "image": "income",
+    "imageAlt": "Illustrative South African small business owner at work",
+    "points": [
+      "Discuss your occupation, earnings, household costs and current employee benefits.",
+      "Understand the waiting period, benefit period and how incapacity is defined.",
+      "Review exclusions, underwriting and the insurer's requirements for evidence of a claim."
+    ],
+    "question": "Does income protection cover losing my job?",
+    "answer": "Income protection generally responds to qualifying incapacity rather than ordinary unemployment. Your advisor can explain the events covered by the specific policy and any separate benefits.",
+    "related": ["disability-cover", "critical-illness-cover", "life-cover"]
+  },
+  {
+    "slug": "critical-illness-cover",
+    "title": "Critical Illness Cover",
+    "interest": "Critical illness",
+    "description": "Explore critical illness insurance with an AA Wealth advisor. Understand covered serious illnesses, policy definitions, benefit amounts and exclusions.",
+    "intro": "Critical illness cover may pay a benefit after a diagnosis meets the policy's specified definition and severity requirements. It can help with financial pressures during a qualifying serious illness.",
+    "image": "health",
+    "imageAlt": "Illustrative conversation with a healthcare professional",
+    "points": [
+      "Review the list of insured conditions and their specific definitions.",
+      "Ask about levels of severity, survival periods where applicable and exclusions.",
+      "Consider the financial impact of treatment-related expenses, household costs and existing protection."
+    ],
+    "question": "Does every serious diagnosis result in a claim payment?",
+    "answer": "No. The insurer assesses whether the diagnosis meets the policy's conditions, definitions and exclusions. Our team can help you understand the process; the insurer makes the claim decision.",
+    "related": ["income-protection", "disability-cover", "life-cover"]
+  },
+  {
+    "slug": "disability-cover",
+    "title": "Disability Cover",
+    "interest": "Disability cover",
+    "description": "Explore disability insurance with AA Wealth Management in Durban. Discuss qualifying disability definitions, policy benefits and existing protection.",
+    "intro": "Disability cover may help if an illness or injury results in a disability that meets the policy definition. Depending on the product, a benefit may support longer-term financial needs.",
+    "image": "health",
+    "imageAlt": "Illustrative consultation about health and support needs",
+    "points": [
+      "Review the policy's occupational or functional disability definition.",
+      "Discuss whether benefits are lump sum or recurring and how they interact with existing cover.",
+      "Understand assessment criteria, exclusions and the supporting documents required for a claim."
+    ],
+    "question": "How is disability cover different from income protection?",
+    "answer": "They can respond to different circumstances. Disability cover may focus on a defined disability, while income protection typically focuses on qualifying inability to work. The policy's precise terms determine eligibility.",
+    "related": ["income-protection", "critical-illness-cover", "life-cover"]
+  },
+  {
+    "slug": "savings-and-retirement",
+    "title": "Savings & Retirement",
+    "interest": "Savings & retirement",
+    "description": "Discuss savings and retirement planning goals with an AA Wealth advisor in Durban. Understand costs, investment risk, access and suitable options.",
+    "intro": "Planning ahead begins with understanding your financial goals, commitments and time horizon. An advisor can discuss suitable options within their authorisation and help you understand the associated costs and risks.",
+    "image": "planning",
+    "imageAlt": "Illustrative couple discussing financial planning",
+    "points": [
+      "Clarify your savings goals, available budget and retirement time horizon.",
+      "Review existing arrangements, access restrictions, fees and investment risks.",
+      "Discuss how long-term planning fits alongside family protection and other financial commitments."
+    ],
+    "question": "Are savings or retirement returns guaranteed?",
+    "answer": "Not necessarily. Some arrangements involve investment risk and may fluctuate in value. Specific guarantees, fees and access restrictions depend on the product. Ask your advisor to explain these before committing.",
+    "related": ["life-cover", "income-protection", "funeral-cover"]
+  },
+  {
+    "slug": "group-and-stokvel-cover",
+    "title": "Group & Stokvel Cover",
+    "interest": "Group & stokvel",
+    "description": "Explore group funeral and insurance cover for stokvels, burial societies, churches and employers in Durban and KwaZulu-Natal with AA Wealth.",
+    "intro": "We help group organisers explore insurance arrangements for eligible members of stokvels, burial societies, churches and employers. We discuss the group's needs and the insurer's scheme requirements before arranging an application.",
+    "image": "group",
+    "imageAlt": "Illustrative South African community group meeting",
+    "points": [
+      "Discuss the group's size, membership rules and the type of cover members need.",
+      "Review eligibility, premiums, administration and how membership changes are handled.",
+      "Understand how claims are submitted and what information members receive about their cover."
+    ],
+    "question": "Can an existing society move to a group policy?",
+    "answer": "Potentially, subject to insurer criteria. First review current policies, member consent, costs and any changes to waiting periods or benefits. We can guide the organiser through those considerations.",
+    "related": ["funeral-cover", "pensioners-funeral-cover", "life-cover"]
+  }
+]

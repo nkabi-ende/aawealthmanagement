@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import SiteLayout from "@/components/SiteLayout";
 import CoverGrid from "@/components/CoverGrid";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
       { title: "Cover & Services | AA Wealth — Funeral, Life, Income, Critical Illness" },
@@ -11,7 +11,15 @@ export const Route = createFileRoute("/services")({
         content:
           "Explore complete family protection: funeral, life, income protection, critical illness, disability, savings, and group/stokvel cover from AA Wealth.",
       },
+      { property: "og:url", content: "https://aawealthmanagement.co.za/services" },
+      { property: "og:title", content: "Cover & Services | AA Wealth Management" },
+      {
+        property: "og:description",
+        content:
+          "Explore funeral, life, income, critical illness, disability, savings and group cover with AA Wealth.",
+      },
     ],
+    links: [{ rel: "canonical", href: "https://aawealthmanagement.co.za/services" }],
   }),
   component: Services,
 });
@@ -47,17 +55,18 @@ function Services() {
               </p>
               <h2>Cover your stokvel, society or staff — together</h2>
               <p>
-                Bring your group and we'll set up cover at scheme rates, with one simple monthly
-                arrangement and individual top-ups for members who want more. Ideal for burial
-                societies, stokvels, churches and small businesses across KZN.
+                Discuss suitable group cover, membership requirements and scheme arrangements for
+                burial societies, stokvels, churches and small businesses across KZN. Options depend
+                on the insurer's terms and eligibility criteria.
               </p>
             </div>
             <Link
-              to="/contact"
+              to="/services/$slug"
+              params={{ slug: "group-and-stokvel-cover" }}
               className="btn btn-gold"
               style={{ position: "relative", zIndex: 2 }}
             >
-              Set up group cover
+              Explore group cover
             </Link>
           </div>
         </div>

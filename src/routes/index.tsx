@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ShieldCheck, Heart, Wallet, Users, Check, ArrowRight, BadgeCheck, ClipboardCheck, Headset, RefreshCw, BriefcaseBusiness, MonitorSmartphone, ExternalLink } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
-import { ReviewButton, useReview } from "@/components/ReviewDialog";
+import { ReviewButton } from "@/components/ReviewDialog";
 import CoverGrid from "@/components/CoverGrid";
 import { getFeaturedInsight, prettyInsightDate } from "@/lib/insights";
 export const Route = createFileRoute("/")({
@@ -75,29 +75,25 @@ export const Route = createFileRoute("/")({
 const goals = [
   {
     title: "Protect my family",
-    interest: "Life cover",
+    slug: "life-cover",
     icon: Users,
     text: "Help with school fees, the home loan and everyday living costs.",
   },
   {
     title: "Protect my income",
-    interest: "Income protection",
+    slug: "income-protection",
     icon: Wallet,
     text: "Explore support if illness or injury affects your ability to earn.",
   },
   {
     title: "Plan for a funeral",
-    interest: "Funeral cover",
+    slug: "funeral-cover",
     icon: Heart,
     text: "Understand family cover, waiting periods and the claims process.",
   },
 ];
 function Home() {
-  const { openReview } = useReview();
   const featuredInsight = getFeaturedInsight();
-  function choose(value: string) {
-    openReview(value);
-  }
   return (
     <SiteLayout>
       <section className="wealth-hero" aria-labelledby="home-title">
@@ -191,8 +187,8 @@ function Home() {
             </p>
           </div>
           <div className="goal-grid">
-            {goals.map(({ title, interest, icon: Icon, text }, i) => (
-              <button key={title} className="goal-card" onClick={() => choose(interest)}>
+            {goals.map(({ title, slug, icon: Icon, text }, i) => (
+              <Link key={title} className="goal-card" to="/services/$slug" params={{ slug }}>
                 <div className="goal-top">
                   <Icon size={26} />
                   <span>0{i + 1}</span>
@@ -202,7 +198,7 @@ function Home() {
                 <span className="goal-next">
                   Let’s explore <ArrowUpRight size={19} />
                 </span>
-              </button>
+              </Link>
             ))}
           </div>
         </div>
