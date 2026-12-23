@@ -11,7 +11,9 @@ export const Route = createFileRoute("/faq")({
         content:
           "Answers about FSP 50739, claim times, costs, WhatsApp service, and which areas AA Wealth serves.",
       },
+      { property: "og:url", content: "https://aawealthmanagement.co.za/faq" },
     ],
+    links: [{ rel: "canonical", href: "https://aawealthmanagement.co.za/faq" }],
   }),
   component: Faq,
 });

@@ -1,20 +1,23 @@
+import { Link } from "@tanstack/react-router";
 import { ReviewButton } from "./ReviewDialog";
 import type { ReactNode } from "react";
 
 type Item = {
+  slug: string;
+  interest: string;
   title: string;
   desc: string;
   icon: ReactNode;
   feature?: boolean;
   ribbon?: string;
-  href?: string;
-  cta?: string;
 };
 
 const ITEMS: Item[] = [
   {
+    slug: "funeral-cover",
+    interest: "Funeral cover",
     title: "Funeral Cover",
-    desc: "Dignified send-offs, sorted fast. Help with funeral expenses. Ask us about family members, premiums, waiting periods and claim requirements.",
+    desc: "Help with funeral expenses. Ask us about family members, premiums, waiting periods and claim requirements.",
     icon: (
       <svg
         width="22"
@@ -29,6 +32,8 @@ const ITEMS: Item[] = [
     ),
   },
   {
+    slug: "pensioners-funeral-cover",
+    interest: "Pensioners funeral cover",
     title: "Advanced Pensioners Funeral Plan",
     desc: "Explore funeral cover for parents and grandparents. Entry ages, premiums and eligibility depend on the insurer’s current product terms.",
     icon: (
@@ -48,6 +53,8 @@ const ITEMS: Item[] = [
     ribbon: "For pensioners",
   },
   {
+    slug: "life-cover",
+    interest: "Life cover",
     title: "Life Cover",
     desc: "Help your loved ones with home loans, school fees and living costs through a life-cover payout, subject to policy terms.",
     icon: (
@@ -66,6 +73,8 @@ const ITEMS: Item[] = [
     ),
   },
   {
+    slug: "income-protection",
+    interest: "Income protection",
     title: "Income Protection",
     desc: "Explore a monthly benefit if illness or injury prevents you from working, subject to policy terms.",
     icon: (
@@ -82,6 +91,8 @@ const ITEMS: Item[] = [
     ),
   },
   {
+    slug: "critical-illness-cover",
+    interest: "Critical illness",
     title: "Critical Illness",
     desc: "Explore a lump sum for specified serious illnesses. Definitions, severity requirements and exclusions apply.",
     icon: (
@@ -98,6 +109,8 @@ const ITEMS: Item[] = [
     ),
   },
   {
+    slug: "disability-cover",
+    interest: "Disability cover",
     title: "Disability Cover",
     desc: "Explore financial support if you meet your policy’s disability definition. Benefits and exclusions vary.",
     icon: (
@@ -115,6 +128,8 @@ const ITEMS: Item[] = [
     ),
   },
   {
+    slug: "savings-and-retirement",
+    interest: "Savings & retirement",
     title: "Savings & Retirement",
     desc: "Discuss savings and retirement goals, costs, investment risks and suitable options with your advisor.",
     icon: (
@@ -131,8 +146,10 @@ const ITEMS: Item[] = [
     ),
   },
   {
+    slug: "group-and-stokvel-cover",
+    interest: "Group & stokvel",
     title: "Group & Stokvel",
-    desc: "Cover your society, stokvel or employees together — at scheme rates.",
+    desc: "Explore group cover options for your society, stokvel or employees, subject to the insurer’s requirements.",
     icon: (
       <svg
         width="22"
@@ -147,7 +164,6 @@ const ITEMS: Item[] = [
         <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
       </svg>
     ),
-    cta: "Learn more →",
   },
 ];
 
@@ -203,24 +219,11 @@ export default function CoverGrid() {
           <div className="ic">{it.icon}</div>
           <h3>{it.title}</h3>
           <p>{it.desc}</p>
-          <ReviewButton
-            className="more"
-            cover={
-              (
-                {
-                  "Life Cover": "Life cover",
-                  "Funeral Cover": "Funeral cover",
-                  "Advanced Pensioners Funeral Plan": "Pensioners funeral cover",
-                  "Income Protection": "Income protection",
-                  "Critical Illness": "Critical illness",
-                  "Disability Cover": "Disability cover",
-                  "Savings & Retirement": "Savings & retirement",
-                  "Group & Stokvel": "Group & stokvel",
-                } as Record<string, string>
-              )[it.title] ?? "Not sure — help me choose"
-            }
-          >
-            {it.cta ?? "Discuss this cover →"}
+          <Link className="more cover-card-link" to="/services/$slug" params={{ slug: it.slug }}>
+            Explore {it.interest.toLowerCase()} →
+          </Link>
+          <ReviewButton className="more cover-card-review" cover={it.interest}>
+            Discuss this cover
           </ReviewButton>
         </article>
       ))}

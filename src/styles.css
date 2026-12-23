@@ -3784,3 +3784,30 @@ header.site {
   .insight-body p, .insight-body li { font-size: .96rem; }
   .home-insights-feature h3 { margin-top: 30px; }
 }
+
+/* Service discovery: readable direct links, individual cover pages and breadcrumbs. */
+.cover-nav-menu { left: -12px; right: auto; max-height: min(65vh, 480px); overflow-y: auto; }
+.cover-nav-menu a { font-size: .87rem; }
+.cover-card-link:hover, .cover-card-link:focus-visible { text-decoration: underline; }
+.card .cover-card-review { font-size: .78rem; color: var(--slate); }
+.card .cover-card-review:hover { text-decoration: underline; }
+.cover-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .84rem; margin-bottom: 22px; color: #fff; }
+.cover-breadcrumb a { text-decoration: underline; text-underline-offset: 3px; color: var(--gold-l); }
+.cover-detail-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.cover-detail-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(24px, 5vw, 64px); }
+.cover-detail-grid h2 { margin: 12px 0 22px; }
+.cover-detail-points { display: grid; gap: 16px; padding: 0; list-style: none; }
+.cover-detail-points li { display: flex; align-items: flex-start; gap: 12px; color: var(--slate); line-height: 1.65; }
+.cover-detail-points svg, .cover-detail-assurance svg { flex: 0 0 auto; color: var(--emerald); margin-top: 3px; }
+.cover-detail-photo { width: 100%; height: auto; object-fit: cover; border-radius: 20px; }
+.cover-detail-assurance { margin-top: 24px; display: flex; gap: 10px; font-size: .83rem; color: var(--slate); }
+.cover-detail-answer { background: #fff; border-radius: 18px; padding: clamp(20px, 4vw, 34px); }
+.cover-detail-answer h3 { margin-bottom: 12px; }
+.cover-detail-answer p { color: var(--slate); margin-bottom: 16px; line-height: 1.7; }
+.cover-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cover-related-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px; border: 1px solid #dce5e5; border-radius: 14px; font-weight: 700; color: var(--navy); }
+.cover-related-link:hover { border-color: var(--emerald); color: var(--emerald); }
+@media (max-width: 760px) {
+  .cover-detail-grid, .cover-related-grid { grid-template-columns: 1fr; }
+  .cover-detail-photo { max-height: 320px; }
+}
